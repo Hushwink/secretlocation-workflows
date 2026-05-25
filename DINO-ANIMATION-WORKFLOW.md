@@ -4,6 +4,8 @@ A step-by-step for building scientifically-grounded, photoreal animated dinosaur
 
 **The shape of it:** Research → Generate a posed dino → Zoom-fix the anatomy → Quilt a high-res master in Photoshop → Green-screen it → Animate in ComfyUI → Final animation.
 
+> **New here?** Start with [`README.md`](./README.md). Copy-paste prompts for stages 1–4 are in [`PROMPT-TEMPLATES.md`](./PROMPT-TEMPLATES.md); the verbatim per-dino animation prompts are in [`DINO-PROMPTS-APPENDIX.md`](./DINO-PROMPTS-APPENDIX.md).
+
 ---
 
 ## Stage 0 — Gather your resources first
@@ -81,6 +83,10 @@ This is where the green-screen dino becomes a clean, **seamlessly looping** clip
 | `DinoUpscaler.json` | Upres / upscale the rendered loop. |
 | `interpolator.json` | Frame interpolation (smooths motion / boosts frame rate). |
 | `stegamation.aep` | After Effects tracking/comp template (per-dino; Stego is the reference build). |
+
+> **Same pipeline for every dino.** The sheet only lists these files on the Stegosaurus row because **Stego is the template/reference build** — every other dino reuses the exact same workflow chain. They're not missing a step.
+>
+> **📦 The `.json` workflow files + RunPod config are shared separately by Tristan** (not committed in this repo yet) — he has all of them and will hand them over when ready. This doc is the method; those files make Stage 5 runnable.
 
 **Run order:** green-screen dino → `FFLF_Loop_Cycle_81fr.json` → `DinoUpscaler.json` → `interpolator.json` → (optional) track/comp in After Effects.
 
